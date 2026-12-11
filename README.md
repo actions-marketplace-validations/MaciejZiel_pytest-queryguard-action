@@ -1,5 +1,7 @@
 # pytest-queryguard action
 
+[![Test](https://github.com/MaciejZiel/pytest-queryguard-action/actions/workflows/test.yml/badge.svg)](https://github.com/MaciejZiel/pytest-queryguard-action/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/MaciejZiel/pytest-queryguard-action)](https://github.com/MaciejZiel/pytest-queryguard-action/releases) [![License](https://img.shields.io/github/license/MaciejZiel/pytest-queryguard-action)](LICENSE)
+
 Run pytest with [pytest-queryguard](https://github.com/MaciejZiel/pytest-queryguard)
 and see N+1 queries, repeated statements and missing indexes as GitHub code
 scanning alerts, with a file, a line and a fix hint. On a pull request the
@@ -43,6 +45,11 @@ jobs:
 
 Install your own project and its test dependencies first; the action installs
 the plugin and runs `python -m pytest` in the active Python.
+
+It works in pip and in uv environments: if the active Python has no pip (a
+`uv sync` or `uv venv` environment), the plugin is installed with
+`uv pip install`, so `uv` must be on `PATH` (for example via
+`astral-sh/setup-uv`).
 
 The inputs (`pytest-args`, `baseline`, `fail`, `upload`, `compare`,
 `comment`, `trend`, `lint`, `working-directory` and others), the outputs and
